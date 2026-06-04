@@ -1,0 +1,20 @@
+# Dify 定制配置 — 额外挂载和端口调整
+# 使用方式: 将此文件放在 dify 源码目录的 docker/ 下
+# 启动: docker compose -f docker-compose.yaml -f docker-compose.override.yaml up -d
+
+services:
+  # API 服务 — 调整端口避免冲突
+  api:
+    ports:
+      - "5001:5001"
+
+  # Web 控制台
+  web:
+    ports:
+      - "3001:3000"
+
+  # Nginx 反向代理
+  nginx:
+    ports:
+      - "80:80"
+      - "443:443"
