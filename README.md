@@ -7,7 +7,6 @@
 ```
 dify-apps/
 ├── docker-compose.override.yml  # Dify 定制端口配置
-├── .env.example                 # 环境变量模板
 ├── scenarios/                   # 3 个场景的配置文档
 │   ├── smart-customer-service.md  # 智能客服
 │   ├── code-review-agent.md       # 代码 Review 助手
@@ -34,16 +33,30 @@ git clone https://github.com/langgenius/dify.git
 cd dify/docker
 ```
 
-### 2. 复制配置文件
+### 2. 配置环境变量
+
+在 `dify/docker/` 目录下创建 `.env` 文件：
 
 ```bash
-# 复制定制配置
-cp ../../dify-apps/docker-compose.override.yml .
-
-# 配置环境变量
-cp ../../dify-apps/.env.example .env
-# 编辑 .env，填入 DEEPSEEK_API_KEY
+# 用编辑器直接创建 .env，写入以下内容（按需修改密码）：
+DB_PASSWORD=你的数据库密码
+REDIS_PASSWORD=你的Redis密码
+SECRET_KEY=你的密钥
+DEEPSEEK_API_KEY=sk-你的DeepSeek-Key
+CONSOLE_WEB_URL=http://localhost
+APP_WEB_URL=http://localhost
+SERVICE_API_URL=http://localhost
+STORAGE_TYPE=local
+STORAGE_LOCAL_PATH=storage
 ```
+
+复制本项目定制的端口配置：
+
+```bash
+cp ../../dify-apps/docker-compose.override.yml .
+```
+
+> **安全警告**: `.env` 包含数据库密码和 API Key，**严禁提交到 Git**。Dify 官方仓库的 `.gitignore` 已忽略 `.env`，但复制的 override 文件不会覆盖此规则。每次提交前请 `git status` 确认。
 
 ### 3. 启动服务
 
@@ -61,6 +74,16 @@ docker compose up -d
 在 Dify 控制台 → 设置 → 模型供应商:
 1. 添加 DeepSeek: 填入 API Key
 2. 添加 Ollama: 填入 http://host.docker.internal:11434
+
+## 提交前安全检查
+
+```bash
+# 检查是否有敏感文件被意外跟踪
+git status
+
+# 确保 .env 在 .gitignore 中
+git check-ignore .env   # 应输出 ".env"
+```
 
 ## 安装 Ollama 本地模型（可选）
 
