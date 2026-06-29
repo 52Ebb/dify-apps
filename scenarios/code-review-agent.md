@@ -48,8 +48,15 @@ Agent Agent Agent
 输入参数:
   - pr_url (string, 必填): Pull Request 的 URL
 API Schema: OpenAPI 3.0
-端点: POST https://api.github.com/repos/{owner}/{repo}/pulls/{pr_number}
-       (注: 实际使用时需配置 GitHub Token)
+端点: GET https://api.github.com/repos/{owner}/{repo}/pulls/{pr_number}
+请求头:
+  - Authorization: Bearer {GITHUB_TOKEN}
+  - Accept: application/vnd.github.v3.diff
+说明:
+  - 必须使用 GET 方法（POST 会被 GitHub 返回 405 Method Not Allowed）
+  - 默认端点返回 JSON 元数据，需通过 Accept: application/vnd.github.v3.diff 头获取 diff 文本
+  - 或改用 GET https://api.github.com/repos/{owner}/{repo}/pulls/{pr_number}/files 获取变更文件清单
+  - 实际使用时需配置 GitHub Token
 ```
 
 #### 工具 2: check_security
@@ -146,6 +153,9 @@ API Schema: OpenAPI 3.0
 模拟 PR 进行测试:
 ```python
 # 测试用代码片段（包含故意的问题）
+# 注：db 为示意对象，实际测试需配置数据库连接或使用 mock
+db = ...  # 替换为实际的数据库连接对象
+
 def get_user(user_id):
     query = f"SELECT * FROM users WHERE id = {user_id}"  # SQL注入风险
     result = db.execute(query)

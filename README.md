@@ -42,17 +42,25 @@ cd dify/docker
 DB_PASSWORD=你的数据库密码
 REDIS_PASSWORD=你的Redis密码
 SECRET_KEY=你的密钥
-DEEPSEEK_API_KEY=sk-你的DeepSeek-Key
-CONSOLE_WEB_URL=http://localhost
-APP_WEB_URL=http://localhost
-SERVICE_API_URL=http://localhost
-STORAGE_TYPE=local
-STORAGE_LOCAL_PATH=storage
+
+# 模型供应商 API Key 请在 Dify 控制台 → 设置 → 模型供应商 中配置
+# （Dify 不会从 .env 读取自定义的 *_API_KEY 变量，写在此处无效）
+
+# 控制台地址（与 docker-compose.override.yml 暴露的端口一致）
+CONSOLE_WEB_URL=http://localhost:3001
+APP_WEB_URL=http://localhost:3001
+SERVICE_API_URL=http://localhost:5001
+
+# 文件存储（Dify 当前版本默认使用 opendal，local/STORAGE_LOCAL_PATH 已废弃）
+STORAGE_TYPE=opendal
+OPENDAL_SCHEME=fs
+OPENDAL_FS_ROOT=storage
 ```
 
 复制本项目定制的端口配置：
 
 ```bash
+# 假设 dify-apps 与 dify 仓库同级；若不同级，请按实际相对路径调整
 cp ../../dify-apps/docker-compose.override.yml .
 ```
 
